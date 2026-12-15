@@ -92,12 +92,15 @@ def _translate(
     result = decoder(original, exc_type)
     if dialect == "postgresql" and isinstance(result, ConflictExc):
         diag: object = getattr(original, "diag", None)
-        detail = as_str(getattr(original, "detail", None)) or as_str(
-            getattr(diag, "message_detail", None)
-        )
+        raw_detail = getattr(original, "detail", None)
+        detail = as_str(raw_detail)
+        if not detail:
+            message_detail = getattr(diag, "message_detail", None)
+            detail = as_str(message_detail)
         columns = _KEY_COLUMNS.match(detail) if detail else None
         if result.columns is None and columns is not None:
-            result.columns = tuple(columns[1].split(", "))
+            parts = columns[1].split(", ")
+            result.columns = tuple(parts)
     return result
 
 
@@ -127,6 +130,7 @@ def _driver_error(error: Exception) -> BaseException | None:
     while current is not None and id(current) not in seen:
         if type(current).__module__.partition(".")[0] in _DRIVERS:
             return current
-        seen.add(id(current))
+        current_id = id(current)
+        seen.add(current_id)
         current = current.__cause__ or current.__context__
     return None
