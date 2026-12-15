@@ -15,11 +15,9 @@ class Migration(NativeMigration):
         schema_editor: BaseSchemaEditor | None = None,
         collect_sql: bool = False,
     ) -> State:
+        editor = _oracle_editor(schema_editor)
         result = await super().apply(
-            state,
-            dry_run=dry_run,
-            schema_editor=_oracle_editor(schema_editor),
-            collect_sql=collect_sql,
+            state, dry_run=dry_run, schema_editor=editor, collect_sql=collect_sql
         )
         return result
 
@@ -31,11 +29,9 @@ class Migration(NativeMigration):
         schema_editor: BaseSchemaEditor | None = None,
         collect_sql: bool = False,
     ) -> State:
+        editor = _oracle_editor(schema_editor)
         result = await super().unapply(
-            state,
-            dry_run=dry_run,
-            schema_editor=_oracle_editor(schema_editor),
-            collect_sql=collect_sql,
+            state, dry_run=dry_run, schema_editor=editor, collect_sql=collect_sql
         )
         return result
 

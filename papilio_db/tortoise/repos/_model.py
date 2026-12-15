@@ -41,11 +41,13 @@ class Repo[T: Model]:
         return rows
 
     async def get_by_pk(self, pk: object, /) -> T | None:
-        row = await self.get_where(Q(pk=pk))
+        predicate = Q(pk=pk)
+        row = await self.get_where(predicate)
         return row
 
     async def get_by_pks(self, pks: Sequence[object], /) -> list[T]:
-        rows = await self.find_where(Q(pk__in=pks))
+        predicate = Q(pk__in=pks)
+        rows = await self.find_where(predicate)
         return rows
 
     async def create(self, row: T, /) -> T:
@@ -69,11 +71,13 @@ class Repo[T: Model]:
         return count
 
     async def update_by_pk(self, pk: object, /, **change: object) -> int:
-        count = await self.update_where(Q(pk=pk), **change)
+        predicate = Q(pk=pk)
+        count = await self.update_where(predicate, **change)
         return count
 
     async def update_by_pks(self, pks: Sequence[object], /, **change: object) -> int:
-        count = await self.update_where(Q(pk__in=pks), **change)
+        predicate = Q(pk__in=pks)
+        count = await self.update_where(predicate, **change)
         return count
 
     async def update_many(
@@ -96,9 +100,11 @@ class Repo[T: Model]:
         return count
 
     async def delete_by_pk(self, pk: object, /) -> int:
-        count = await self.delete_where(Q(pk=pk))
+        predicate = Q(pk=pk)
+        count = await self.delete_where(predicate)
         return count
 
     async def delete_by_pks(self, pks: Sequence[object], /) -> int:
-        count = await self.delete_where(Q(pk__in=pks))
+        predicate = Q(pk__in=pks)
+        count = await self.delete_where(predicate)
         return count
