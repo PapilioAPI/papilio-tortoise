@@ -4,26 +4,43 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Tortoise">
   </picture>
   <h1>Papilio Tortoise</h1>
-  <p>Tortoise ORM contexts, repositories, transactions and migrations.</p>
-
-[فارسی](README.fa.md) · [Verification plan](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## Development status
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-This private scaffold provides an importable package for Python 3.13+.
-The feature API is still in design.
+Configure Tortoise contexts, repositories, native query sets, migrations and transaction boundaries.
 
-[Existing implementation](https://github.com/PapilioAPI/papilio-db/tree/main/papilio_db/tortoise)
+Use a context to own connections. Give different dialects distinct connection aliases when using the same tables in one process.
 
-## Local installation
+## Install from source
 
-Run these commands from the repository root in a virtual environment.
+Development build • Python >=3.13. Run in a virtual environment from the repository root.
 
 ```sh
-python -m pip install .
-python -c "import papilio_tortoise"
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" .
 ```
 
-A successful import exits silently.
+Git installs the related packages from their main branches. Pin each reference to a commit for reproducible builds.
+
+## Example
+
+```python
+from papilio_tortoise.orm import Model, col
+
+class Book(Model):
+    number: col.Field[str] = col.Char(24, primary_key=True)
+
+assert Book(number="A").number == "A"
+```
+
+## Optional features
+
+`dishka`
+
+Example installation
+
+```sh
+python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" ".[dishka]"
+```
+
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-tortoise/issues)
