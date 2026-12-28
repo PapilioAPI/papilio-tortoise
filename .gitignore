@@ -3,11 +3,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
-.coverage
 build/
 dist/
-.venv-*/
-*.egg-info/
-.env
-.env.*
-!.env.example
+config.yml
