@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Tortoise">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Tortoise">
   </picture>
   <h1>Papilio Tortoise</h1>
 </div>
@@ -12,9 +12,9 @@ Configure Tortoise contexts, repositories, native query sets, migrations and tra
 
 Use a context to own connections. Give different dialects distinct connection aliases when using the same tables in one process.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.13. Run in a virtual environment from the repository root.
+Python >=3.13 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" .
@@ -42,5 +42,9 @@ Example installation
 ```sh
 python -m pip install "papilio-helpers @ git+https://github.com/PapilioAPI/papilio-helpers.git@main" "papilio-sql @ git+https://github.com/PapilioAPI/papilio-sql.git@main" ".[dishka]"
 ```
+
+## Related packages
+
+[`papilio-sql`](https://github.com/PapilioAPI/papilio-sql) · [`papilio-sqlalchemy`](https://github.com/PapilioAPI/papilio-sqlalchemy) · [`papilio-oxyde`](https://github.com/PapilioAPI/papilio-oxyde) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-tortoise/issues)
