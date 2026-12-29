@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-tortoise"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Tortoise ORM contexts, repositories, transactions and migrations"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
-dependencies = ["tortoise-orm>=1.1.9,<2", "anyio>=4,<5", "papilio-sql==0.1.0.dev0"]
+dependencies = ["tortoise-orm>=1.1.9,<2", "anyio>=4,<5", "papilio-sql==0.1.0"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-tortoise"
@@ -43,3 +43,6 @@ select = ["E", "F", "I"]
 include = ["papilio_tortoise", "tests"]
 pythonVersion = "3.13"
 typeCheckingMode = "strict"
+
+[tool.flow.test]
+extras = ["dishka"]
